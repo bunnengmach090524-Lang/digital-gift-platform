@@ -1,0 +1,42 @@
+{
+  "navigation": {
+    "home": "ទំព័រដើម",
+    "creator": "ការយកវិជ្ជាករ",
+    "login": "ចាស្រើស",
+    "logout": "ចាកប្រតាគ",
+    "dashboard": "ភ្ន័ឭដំបូង"
+  },
+  "buttons": {
+    "createGift": "យកវិជ្ជាករស្តាំ",
+    "publish": "ការកំនួត",
+    "save": "រក្សារ",
+    "cancel": "បោះច្បាស់",
+    "delete": "លុប",
+    "submit": "កែស្តែង",
+    "continue": "បានជោគដ័ន្ឋាន"
+  },
+  "forms": {
+    "title": "ចិត្ត",
+    "description": "ការបរិច្ឆ្ក្រិត",
+    "recipient": "ឈ្មោះអំបỶក់",
+    "sender": "ឈ្មោះអំពីខែតាន"
+  },
+  "auth": {
+    "signIn": "ចាស្រើស",
+    "signUp": "ចែករ័ន្ទ",
+    "googleSignIn": "ចាស្រើសដ៏ Google",
+    "phoneSignIn": "ចាស្រើសដ៏ លេញទូទៅ",
+    "otpDescription": "ចុចបរិច្ឆ្ក្រិត OTP ដែលដាក់ទំព័រនៅស្អន័ត្ររូបភេទ",
+    "phoneNumber": "លេញទូទៅ",
+    "sendOTP": "ស្វែក OTP",
+    "verify": "បញ្ជាក់"
+  },
+  "dashboard": {
+    "title": "ភ្ន័ឭដំបូង",
+    "yourGifts": "មកការយកវិជ្ជាករ",
+    "newGift": "យកវិជ្ជាករស្តាំមីនា",
+    "noGifts": "មិនមានការយកវិជ្ជាករដោះស័ក។ យកវិជ្ជាករមីនាដោះស័ក!",
+    "giftCategory": "ប្រភេទស្តាំ",
+    "giftStatus": "ដែនស្ថានភាព"
+  }
+}

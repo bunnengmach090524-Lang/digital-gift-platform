@@ -1,0 +1,42 @@
+{
+  "navigation": {
+    "home": "Accueil",
+    "creator": "Créer un cadeau",
+    "login": "Se connecter",
+    "logout": "Se déconnecter",
+    "dashboard": "Tableau de bord"
+  },
+  "buttons": {
+    "createGift": "Créer un cadeau",
+    "publish": "Publier",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "submit": "Soumettre",
+    "continue": "Continuer"
+  },
+  "forms": {
+    "title": "Titre",
+    "description": "Description",
+    "recipient": "Nom du destinataire",
+    "sender": "Nom de l'expéditeur"
+  },
+  "auth": {
+    "signIn": "Se connecter",
+    "signUp": "S'inscrire",
+    "googleSignIn": "Se connecter avec Google",
+    "phoneSignIn": "Se connecter avec téléphone",
+    "otpDescription": "Entrez le OTP envoyé sur votre téléphone",
+    "phoneNumber": "Numéro de téléphone",
+    "sendOTP": "Envoyer l'OTP",
+    "verify": "Vérifier"
+  },
+  "dashboard": {
+    "title": "Tableau de bord",
+    "yourGifts": "Mes cadeaux",
+    "newGift": "Créer un nouveau cadeau",
+    "noGifts": "Aucun cadeau pour l'instant. Créez votre premier cadeau !",
+    "giftCategory": "Catégorie de cadeau",
+    "giftStatus": "Statut du cadeau"
+  }
+}

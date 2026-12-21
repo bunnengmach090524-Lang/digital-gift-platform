@@ -1,0 +1,62 @@
+/* src/style.css - Main stylesheet with Tailwind */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom base styles */
+:root {
+  --bg-beige: #f0e8e0;
+  --cream: #f5f0e1;
+  --soft-white: #ffffff;
+  --gentle-pink: #f8c8c8;
+  --pink-accent: #ff6b6b;
+}
+
+body {
+  background: var(--cream);
+  color: #333;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Custom components */
+.card {
+  background: var(--soft-white);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  padding: 1.5rem;
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: var(--pink-accent);
+  color: #fff;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-primary:hover {
+  background: #e85a5a;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--pink-accent);
+  border: 1px solid var(--pink-accent);
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+  background: var(--gentle-pink);
+}

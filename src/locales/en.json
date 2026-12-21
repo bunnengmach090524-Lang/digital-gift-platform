@@ -1,0 +1,42 @@
+{
+  "navigation": {
+    "home": "Home",
+    "creator": "Creator",
+    "login": "Login",
+    "logout": "Logout",
+    "dashboard": "Dashboard"
+  },
+  "buttons": {
+    "createGift": "Create Gift",
+    "publish": "Publish",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "submit": "Submit",
+    "continue": "Continue"
+  },
+  "forms": {
+    "title": "Title",
+    "description": "Description",
+    "recipient": "Recipient Name",
+    "sender": "Sender Name"
+  },
+  "auth": {
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "googleSignIn": "Sign in with Google",
+    "phoneSignIn": "Sign in with Phone",
+    "otpDescription": "Enter the OTP sent to your phone",
+    "phoneNumber": "Phone Number",
+    "sendOTP": "Send OTP",
+    "verify": "Verify"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "yourGifts": "Your Gifts",
+    "newGift": "New Gift",
+    "noGifts": "No gifts yet. Create your first gift!",
+    "giftCategory": "Gift Category",
+    "giftStatus": "Status"
+  }
+}

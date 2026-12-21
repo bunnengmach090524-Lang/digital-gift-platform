@@ -1,0 +1,42 @@
+{
+  "navigation": {
+    "home": "首页",
+    "creator": "创建礼物",
+    "login": "登录",
+    "logout": "登出",
+    "dashboard": "仪表盘"
+  },
+  "buttons": {
+    "createGift": "创建礼物",
+    "publish": "发布",
+    "save": "保存",
+    "cancel": "取消",
+    "delete": "删除",
+    "submit": "提交",
+    "continue": "继续"
+  },
+  "forms": {
+    "title": "标题",
+    "description": "描述",
+    "recipient": "收件人姓名",
+    "sender": "发件人姓名"
+  },
+  "auth": {
+    "signIn": "登录",
+    "signUp": "注册",
+    "googleSignIn": "使用 Google 登录",
+    "phoneSignIn": "使用手机号登录",
+    "otpDescription": "输入发送到手机的 OTP",
+    "phoneNumber": "手机号码",
+    "sendOTP": "发送 OTP",
+    "verify": "验证"
+  },
+  "dashboard": {
+    "title": "仪表盘",
+    "yourGifts": "我的礼物",
+    "newGift": "创建新礼物",
+    "noGifts": "还没有礼物。创建您的第一个礼物！",
+    "giftCategory": "礼物类别",
+    "giftStatus": "礼物状态"
+  }
+}
