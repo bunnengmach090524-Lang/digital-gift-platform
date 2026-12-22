@@ -20,16 +20,18 @@ const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
 
 if (!supabaseUrl || !supabaseAnonKey) {
-  console.warn(
-    'Supabase environment variables are not fully configured. ' +
-    'VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY are required.'
+  throw new Error(
+    'Supabase environment variables are not configured. ' +
+    'VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY are required ' +
+    '(see .env.example).'
   )
 }
 
 // Create Supabase client with the anon key only
 // Do NOT use service_role key in frontend code
 export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
-  // Disable auto token refresh for now - will be handled manually
+  // Auto token refresh is enabled; the session is persisted and
+  // URL-based session detection is turned on.
   auth: {
     autoRefreshToken: true,
     persistSession: true,
@@ -77,7 +79,7 @@ export async function signInWithGoogle() {
   const { error } = await supabase.auth.signInWithOAuth({
     provider: 'google',
     // Redirect to the current page after sign in
-    // redirectTo: window.location.origin,
+    redirectTo: window.location.origin,
   })
   return { error }
 }

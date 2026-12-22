@@ -1,42 +1,150 @@
 {
-  "navigation": {
+  "brand": {
+    "name": "Every Memory",
+    "tagline": "每段记忆都有自己的归处"
+  },
+  "nav": {
     "home": "首页",
-    "creator": "创建礼物",
+    "dashboard": "我的礼物",
     "login": "登录",
-    "logout": "登出",
-    "dashboard": "仪表盘"
-  },
-  "buttons": {
+    "logout": "退出",
     "createGift": "创建礼物",
-    "publish": "发布",
-    "save": "保存",
-    "cancel": "取消",
-    "delete": "删除",
-    "submit": "提交",
-    "continue": "继续"
+    "language": "语言",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单",
+    "mainNav": "主导航"
   },
-  "forms": {
-    "title": "标题",
-    "description": "描述",
-    "recipient": "收件人姓名",
-    "sender": "发件人姓名"
+  "home": {
+    "hero": {
+      "eyebrow": "一份个人数字心意",
+      "title": "每段记忆，都有自己的归处。",
+      "description": "把信件、照片、音乐和珍贵时刻，收进一份只属于那个人的礼物里。",
+      "cta": "创建礼物",
+      "secondary": "了解如何使用",
+      "note": "私密、真挚，用心制作。"
+    },
+    "envelope": {
+      "label": "示例礼物信封",
+      "open": "打开信件",
+      "close": "合上信件",
+      "to": "致",
+      "toName": "特别的你",
+      "from": "来自",
+      "fromName": "我",
+      "message": "有些时刻，值得被好好珍藏。我做了这个小小的地方，把那些总能让我微笑的回忆留在这里。",
+      "photo1Alt": "一起度过时光的示例照片",
+      "photo2Alt": "纪念物的示例照片"
+    },
+    "how": {
+      "label": "如何使用",
+      "title": "一份像你一样真诚的礼物",
+      "step1Title": "选择那个时刻",
+      "step1Text": "挑选一个场合，和你想给惊喜的那个人。",
+      "step2Title": "加入你的回忆",
+      "step2Text": "写一封信，加入照片、音乐和重要的瞬间。",
+      "step3Title": "分享这个归处",
+      "step3Text": "发送一个私密链接，让对方随时都能打开。"
+    },
+    "occasions": {
+      "label": "适合的时刻",
+      "title": "为值得珍藏的瞬间而做",
+      "birthday": "生日",
+      "birthdayText": "把祝福、照片和这一年的故事，放进一个小小的归处。",
+      "anniversary": "纪念日",
+      "anniversaryText": "把那些只属于你们的回忆，好好收藏起来。",
+      "gratitude": "感谢",
+      "gratitudeText": "用可以反复回看的回忆，说出言语难以表达的感谢。",
+      "justBecause": "只想给你",
+      "justBecauseText": "不需要特别的日子。一个小小的惊喜，也可以很重要。"
+    }
+  },
+  "footer": {
+    "tagline": "每段记忆都有自己的归处",
+    "note": "为真挚的个人礼物而做。",
+    "links": "浏览",
+    "language": "语言",
+    "copyright": "© {year} Every Memory"
   },
   "auth": {
+    "title": "欢迎回来",
+    "subtitle": "登录后创建并保存你的礼物。",
+    "google": "使用 Google 继续",
+    "phone": "使用手机号继续",
+    "phoneLabel": "手机号码",
+    "phonePlaceholder": "+86 138 0000 0000",
+    "otpHint": "我们会向你的手机发送一次性验证码。",
+    "sendCode": "发送验证码",
+    "sending": "发送中...",
     "signIn": "登录",
-    "signUp": "注册",
-    "googleSignIn": "使用 Google 登录",
-    "phoneSignIn": "使用手机号登录",
-    "otpDescription": "输入发送到手机的 OTP",
-    "phoneNumber": "手机号码",
-    "sendOTP": "发送 OTP",
-    "verify": "验证"
+    "signingIn": "登录中...",
+    "divider": "或",
+    "note": "你的礼物会保持私密。",
+    "error": "登录失败，请重试。",
+    "phoneRequired": "请输入手机号码。"
   },
   "dashboard": {
-    "title": "仪表盘",
-    "yourGifts": "我的礼物",
+    "title": "我的礼物",
+    "subtitle": "你为回忆安放的那些归处。",
     "newGift": "创建新礼物",
-    "noGifts": "还没有礼物。创建您的第一个礼物！",
-    "giftCategory": "礼物类别",
-    "giftStatus": "礼物状态"
+    "newGiftText": "为特别的人开始一份新的心意。",
+    "emptyTitle": "还没有礼物",
+    "emptyText": "你的第一份礼物会出现在这里。准备好时就开始吧。",
+    "status": {
+      "draft": "草稿",
+      "published": "已分享",
+      "archived": "已归档"
+    },
+    "open": "打开",
+    "edit": "编辑",
+    "delete": "删除",
+    "deleteConfirm": "删除这个草稿？此操作无法撤销。",
+    "deleteError": "无法删除此礼物，请重试。",
+    "loadError": "无法加载你的礼物，请重试。",
+    "loading": "正在加载你的礼物...",
+    "untitled": "未命名礼物",
+    "for": "送给",
+    "from": "来自",
+    "publish": "发布",
+    "unpublish": "取消发布",
+    "copyLink": "复制链接",
+    "copied": "已复制！",
+    "publishSuccess": "礼物已发布。拥有链接的人可以查看。",
+    "publishError": "无法发布此礼物，请重试。",
+    "unpublishSuccess": "礼物已取消发布。链接将不再有效。",
+    "unpublishError": "无法取消发布此礼物，请重试。",
+    "copySuccess": "链接已复制。",
+    "copyError": "无法复制链接，请手动复制。"
+  },
+  "creator": {
+    "title": "创建礼物",
+    "subtitle": "把你的回忆汇聚在同一个地方。",
+    "recipientLabel": "这份礼物送给谁？",
+    "recipientPlaceholder": "对方的名字",
+    "messageLabel": "你的留言",
+    "messagePlaceholder": "写下你想说的话...",
+    "saveDraft": "保存草稿",
+    "preview": "预览",
+    "previewTitle": "小小预览",
+    "previewEmpty": "你写下的内容会出现在这里。",
+    "senderLabel": "来自",
+    "senderPlaceholder": "你的名字",
+    "saving": "保存中...",
+    "saveSuccess": "草稿已保存。你可以在“我的礼物”中找到它。",
+    "saveError": "无法保存草稿，请重试。",
+    "signInRequired": "请先登录后再保存草稿。",
+    "validationRequired": "请填写收礼人、你的名字和留言。",
+    "loadError": "无法加载此礼物，请重试。"
+  },
+  "common": {
+    "loading": "加载中...",
+    "backHome": "返回首页"
+  },
+  "share": {
+    "label": "一份分享的礼物",
+    "title": "给你的礼物",
+    "notFoundTitle": "无法找到这个礼物",
+    "notFoundText": "链接可能有误，或此礼物已不再分享。",
+    "openGift": "打开礼物",
+    "subtitle": "有人为你准备了这份礼物。点击信封打开它。"
   }
 }

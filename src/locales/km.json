@@ -1,42 +1,150 @@
 {
-  "navigation": {
+  "brand": {
+    "name": "Every Memory",
+    "tagline": "រាល់អនុស្សាវរីយ៍មានផ្ទះផ្ទាល់ខ្លួន"
+  },
+  "nav": {
     "home": "ទំព័រដើម",
-    "creator": "ការយកវិជ្ជាករ",
-    "login": "ចាស្រើស",
-    "logout": "ចាកប្រតាគ",
-    "dashboard": "ភ្ន័ឭដំបូង"
+    "dashboard": "កាដូរបស់ខ្ញុំ",
+    "login": "ចូលគណនី",
+    "logout": "ចាកចេញ",
+    "createGift": "បង្កើតកាដូ",
+    "language": "ភាសា",
+    "openMenu": "បើកម៉ឺនុយ",
+    "closeMenu": "បិទម៉ឺនុយ",
+    "mainNav": "ការរុករកចម្បង"
   },
-  "buttons": {
-    "createGift": "យកវិជ្ជាករស្តាំ",
-    "publish": "ការកំនួត",
-    "save": "រក្សារ",
-    "cancel": "បោះច្បាស់",
-    "delete": "លុប",
-    "submit": "កែស្តែង",
-    "continue": "បានជោគដ័ន្ឋាន"
+  "home": {
+    "hero": {
+      "eyebrow": "កាដូឌីជីថលផ្ទាល់ខ្លួន",
+      "title": "រាល់អនុស្សាវរីយ៍មានផ្ទះផ្ទាល់ខ្លួន។",
+      "description": "ប្រមូលសំបុត្រ រូបភាព តន្ត្រី និងពេលវេលាដ៏មានន័យ ទុកក្នុងកាដូមួយសម្រាប់មនុស្សពិសេសរបស់អ្នក។",
+      "cta": "បង្កើតកាដូ",
+      "secondary": "មើលរបៀបដំណើរការ",
+      "note": "ឯកជន ផ្ទាល់ខ្លួន និងបង្កើតដោយក្តីយកចិត្តទុកដាក់។"
+    },
+    "envelope": {
+      "label": "ស្រោមសំបុត្រកាដូគំរូ",
+      "open": "បើកសំបុត្រ",
+      "close": "បិទសំបុត្រ",
+      "to": "ជូនទៅ",
+      "toName": "មនុស្សពិសេសម្នាក់",
+      "from": "ពី",
+      "fromName": "ខ្ញុំ",
+      "message": "មានពេលខ្លះដែលមានន័យលើសពីសារធម្មតា។ ខ្ញុំបានបង្កើតកន្លែងតូចមួយនេះ ដើម្បីរក្សាអនុស្សាវរីយ៍ដែលធ្វើឱ្យខ្ញុំញញឹមជានិច្ច។",
+      "photo1Alt": "រូបថតគំរូនៃពេលវេលារួមគ្នា",
+      "photo2Alt": "រូបថតគំរូនៃវត្ថុអនុស្សាវរីយ៍"
+    },
+    "how": {
+      "label": "របៀបដំណើរការ",
+      "title": "កាដូដែលបង្ហាញពីអារម្មណ៍របស់អ្នក",
+      "step1Title": "ជ្រើសរើសពេលវេលា",
+      "step1Text": "ជ្រើសរើសឱកាស និងមនុស្សដែលអ្នកចង់ធ្វើឱ្យភ្ញាក់ផ្អើល។",
+      "step2Title": "បន្ថែមអនុស្សាវរីយ៍",
+      "step2Text": "សរសេរសំបុត្រ បន្ថែមរូបភាព តន្ត្រី និងពេលវេលាដែលមានតម្លៃ។",
+      "step3Title": "ចែករំលែកកាដូនេះ",
+      "step3Text": "ផ្ញើតំណភ្ជាប់ឯកជនដែលពួកគេអាចបើកមើលបានគ្រប់ពេល។"
+    },
+    "occasions": {
+      "label": "ឱកាសពិសេស",
+      "title": "សម្រាប់ពេលវេលាដែលគួររក្សាទុក",
+      "birthday": "ថ្ងៃកំណើត",
+      "birthdayText": "កន្លែងតូចមួយសម្រាប់ពាក្យជូនពរ រូបភាព និងរឿងរ៉ាវនៃឆ្នាំមួយទៀត។",
+      "anniversary": "ខួប",
+      "anniversaryText": "ប្រមូលអនុស្សាវរីយ៍ដែលធ្វើឱ្យពេលវេលារួមគ្នារបស់អ្នកមានន័យ។",
+      "gratitude": "អរគុណ",
+      "gratitudeText": "និយាយអ្វីដែលពាក្យមិនអាចនិយាយបានចប់ ដោយប្រើអនុស្សាវរីយ៍ដែលពួកគេអាចមើលម្តងទៀត។",
+      "justBecause": "គ្រាន់តែចង់ឲ្យ",
+      "justBecauseText": "មិនចាំបាច់រង់ចាំថ្ងៃពិសេសទេ។ ការភ្ញាក់ផ្អើលតូចមួយអាចមានន័យខ្លាំង។"
+    }
   },
-  "forms": {
-    "title": "ចិត្ត",
-    "description": "ការបរិច្ឆ្ក្រិត",
-    "recipient": "ឈ្មោះអំបỶក់",
-    "sender": "ឈ្មោះអំពីខែតាន"
+  "footer": {
+    "tagline": "រាល់អនុស្សាវរីយ៍មានផ្ទះផ្ទាល់ខ្លួន",
+    "note": "បង្កើតឡើងសម្រាប់កាដូផ្ទាល់ខ្លួន និងពីបេះដូង។",
+    "links": "រុករក",
+    "language": "ភាសា",
+    "copyright": "© {year} Every Memory"
   },
   "auth": {
-    "signIn": "ចាស្រើស",
-    "signUp": "ចែករ័ន្ទ",
-    "googleSignIn": "ចាស្រើសដ៏ Google",
-    "phoneSignIn": "ចាស្រើសដ៏ លេញទូទៅ",
-    "otpDescription": "ចុចបរិច្ឆ្ក្រិត OTP ដែលដាក់ទំព័រនៅស្អន័ត្ររូបភេទ",
-    "phoneNumber": "លេញទូទៅ",
-    "sendOTP": "ស្វែក OTP",
-    "verify": "បញ្ជាក់"
+    "title": "សូមស្វាគមន៍មកវិញ",
+    "subtitle": "ចូលគណនីដើម្បីបង្កើត និងរក្សាទុកកាដូរបស់អ្នក។",
+    "google": "បន្តជាមួយ Google",
+    "phone": "បន្តជាមួយលេខទូរស័ព្ទ",
+    "phoneLabel": "លេខទូរស័ព្ទ",
+    "phonePlaceholder": "+855 12 345 678",
+    "otpHint": "យើងនឹងផ្ញើលេខកូដម្តងទៅកាន់ទូរស័ព្ទរបស់អ្នក។",
+    "sendCode": "ផ្ញើលេខកូដ",
+    "sending": "កំពុងផ្ញើ...",
+    "signIn": "ចូលគណនី",
+    "signingIn": "កំពុងចូល...",
+    "divider": "ឬ",
+    "note": "កាដូរបស់អ្នកនៅតែជាឯកជន។",
+    "error": "យើងមិនអាចចូលគណនីបានទេ។ សូមព្យាយាមម្តងទៀត។",
+    "phoneRequired": "សូមបញ្ចូលលេខទូរស័ព្ទរបស់អ្នក។"
   },
   "dashboard": {
-    "title": "ភ្ន័ឭដំបូង",
-    "yourGifts": "មកការយកវិជ្ជាករ",
-    "newGift": "យកវិជ្ជាករស្តាំមីនា",
-    "noGifts": "មិនមានការយកវិជ្ជាករដោះស័ក។ យកវិជ្ជាករមីនាដោះស័ក!",
-    "giftCategory": "ប្រភេទស្តាំ",
-    "giftStatus": "ដែនស្ថានភាព"
+    "title": "កាដូរបស់ខ្ញុំ",
+    "subtitle": "អនុស្សាវរីយ៍ដែលអ្នកបានបង្កើតផ្ទះឲ្យវា។",
+    "newGift": "បង្កើតកាដូថ្មី",
+    "newGiftText": "ចាប់ផ្តើមកាដូថ្មីសម្រាប់មនុស្សពិសេសម្នាក់។",
+    "emptyTitle": "មិនទាន់មានកាដូទេ",
+    "emptyText": "កាដូដំបូងរបស់អ្នកនឹងបង្ហាញនៅទីនេះ។ បង្កើតមួយនៅពេលអ្នករួចរាល់។",
+    "status": {
+      "draft": "ព្រាង",
+      "published": "បានចែករំលែក",
+      "archived": "បានរក្សាទុក"
+    },
+    "open": "បើក",
+    "edit": "កែសម្រួល",
+    "delete": "លុប",
+    "deleteConfirm": "Delete this draft? This can't be undone.",
+    "deleteError": "We couldn't delete this gift. Please try again.",
+    "loadError": "We couldn't load your gifts. Please try again.",
+    "loading": "Loading your gifts...",
+    "untitled": "Untitled gift",
+    "for": "សម្រាប់",
+    "from": "ពី",
+    "publish": "បោះពុម្ព",
+    "unpublish": "ឈប់បោះពុម្ព",
+    "copyLink": "ចម្លងតំណ",
+    "copied": "បានចម្លង!",
+    "publishSuccess": "បានបោះពុម្ពអំណោយ។ អ្នកដែលមានតំណនេះអាចមើលបាន។",
+    "publishError": "មិនអាចបោះពុម្ពអំណោយនេះបានទេ។ សូមព្យាយាមម្តងទៀត។",
+    "unpublishSuccess": "បានឈប់បោះពុម្ពអំណោយ។ តំណនេះនឹងមិនដំណើរការទៀតទេ។",
+    "unpublishError": "មិនអាចឈប់បោះពុម្ពអំណោយនេះបានទេ។ សូមព្យាយាមម្តងទៀត។",
+    "copySuccess": "បានចម្លងតំណ។",
+    "copyError": "មិនអាចចម្លងតំណបានទេ។ សូមចម្លងដោយដៃ។"
+  },
+  "creator": {
+    "title": "បង្កើតកាដូ",
+    "subtitle": "ប្រមូលអនុស្សាវរីយ៍របស់អ្នកទុកក្នុងកន្លែងតែមួយ។",
+    "recipientLabel": "កាដូនេះជូនទៅនរណា?",
+    "recipientPlaceholder": "ឈ្មោះរបស់ពួកគេ",
+    "messageLabel": "សាររបស់អ្នក",
+    "messagePlaceholder": "សរសេរអ្វីមួយពីបេះដូង...",
+    "saveDraft": "រក្សាទុកព្រាង",
+    "preview": "មើលជាមុន",
+    "previewTitle": "ការមើលជាមុនតូចមួយ",
+    "previewEmpty": "សាររបស់អ្នកនឹងបង្ហាញនៅទីនេះនៅពេលអ្នកសរសេរ។",
+    "senderLabel": "ពី",
+    "senderPlaceholder": "Your name",
+    "saving": "Saving...",
+    "saveSuccess": "Draft saved. You can find it in My gifts.",
+    "saveError": "We couldn't save this draft. Please try again.",
+    "signInRequired": "Please sign in to save your draft.",
+    "validationRequired": "Please fill in who this gift is for, your name, and your message.",
+    "loadError": "We couldn't load this gift. Please try again."
+  },
+  "common": {
+    "loading": "កំពុងផ្ទុក...",
+    "backHome": "ត្រឡប់ទៅទំព័រដើម"
+  },
+  "share": {
+    "label": "អំណោយដែលបានចែករំលែក",
+    "title": "អំណោយសម្រាប់អ្នក",
+    "notFoundTitle": "មិនមានអំណោយនេះទេ",
+    "notFoundText": "តំណនេះអាចខុស ឬអំណោយនេះមិនត្រូវបានចែករំលែកទៀតទេ។",
+    "openGift": "បើកអំណោយ",
+    "subtitle": "មាននរណាម្នាក់បានធ្វើអំណោយនេះសម្រាប់អ្នក។ ចុចលើស្រោមសំបុត្រដើម្បីបើកវា។"
   }
 }

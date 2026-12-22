@@ -1,42 +1,150 @@
 {
-  "navigation": {
+  "brand": {
+    "name": "Every Memory",
+    "tagline": "Every Memory Has Its Own Home"
+  },
+  "nav": {
     "home": "Home",
-    "creator": "Creator",
-    "login": "Login",
-    "logout": "Logout",
-    "dashboard": "Dashboard"
+    "dashboard": "My gifts",
+    "login": "Log in",
+    "logout": "Log out",
+    "createGift": "Create a gift",
+    "language": "Language",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mainNav": "Main navigation"
   },
-  "buttons": {
-    "createGift": "Create Gift",
-    "publish": "Publish",
-    "save": "Save",
-    "cancel": "Cancel",
-    "delete": "Delete",
-    "submit": "Submit",
-    "continue": "Continue"
+  "home": {
+    "hero": {
+      "eyebrow": "A personal digital keepsake",
+      "title": "Every memory has its own home.",
+      "description": "Gather letters, photos, music, and moments into a gift made for one person.",
+      "cta": "Create a gift",
+      "secondary": "See how it works",
+      "note": "Private, personal, and made with care."
+    },
+    "envelope": {
+      "label": "A sample gift envelope",
+      "open": "Open the letter",
+      "close": "Close the letter",
+      "to": "To",
+      "toName": "Someone special",
+      "from": "From",
+      "fromName": "Me",
+      "message": "Some moments deserve more than a message. I made this little place to hold the memories that always make me smile.",
+      "photo1Alt": "A sample photo of a shared moment",
+      "photo2Alt": "A sample photo of a keepsake"
+    },
+    "how": {
+      "label": "How it works",
+      "title": "A gift that feels like you",
+      "step1Title": "Choose a moment",
+      "step1Text": "Pick the occasion and the person you want to surprise.",
+      "step2Title": "Add your memories",
+      "step2Text": "Write a letter, add photos, music, and the moments that matter.",
+      "step3Title": "Share the home",
+      "step3Text": "Send a private link they can open whenever they need a smile."
+    },
+    "occasions": {
+      "label": "Gift occasions",
+      "title": "Made for the moments worth keeping",
+      "birthday": "Birthday",
+      "birthdayText": "A little home for wishes, photos, and the story of another year.",
+      "anniversary": "Anniversary",
+      "anniversaryText": "Gather the memories that made your time together yours.",
+      "gratitude": "Thank you",
+      "gratitudeText": "Say what words alone can't, with moments they can revisit.",
+      "justBecause": "Just because",
+      "justBecauseText": "No big date needed. A small surprise can mean the most."
+    }
   },
-  "forms": {
-    "title": "Title",
-    "description": "Description",
-    "recipient": "Recipient Name",
-    "sender": "Sender Name"
+  "footer": {
+    "tagline": "Every Memory Has Its Own Home",
+    "note": "Made for personal, heartfelt gifts.",
+    "links": "Explore",
+    "language": "Language",
+    "copyright": "© {year} Every Memory"
   },
   "auth": {
-    "signIn": "Sign In",
-    "signUp": "Sign Up",
-    "googleSignIn": "Sign in with Google",
-    "phoneSignIn": "Sign in with Phone",
-    "otpDescription": "Enter the OTP sent to your phone",
-    "phoneNumber": "Phone Number",
-    "sendOTP": "Send OTP",
-    "verify": "Verify"
+    "title": "Welcome back",
+    "subtitle": "Sign in to create and keep your gifts.",
+    "google": "Continue with Google",
+    "phone": "Continue with phone",
+    "phoneLabel": "Phone number",
+    "phonePlaceholder": "+855 12 345 678",
+    "otpHint": "We'll send a one-time code to your phone.",
+    "sendCode": "Send code",
+    "sending": "Sending...",
+    "signIn": "Log in",
+    "signingIn": "Signing in...",
+    "divider": "or",
+    "note": "Your gifts stay private to you.",
+    "error": "We couldn't sign you in. Please try again.",
+    "phoneRequired": "Please enter your phone number."
   },
   "dashboard": {
-    "title": "Dashboard",
-    "yourGifts": "Your Gifts",
-    "newGift": "New Gift",
-    "noGifts": "No gifts yet. Create your first gift!",
-    "giftCategory": "Gift Category",
-    "giftStatus": "Status"
+    "title": "My gifts",
+    "subtitle": "The memories you've made a home for.",
+    "newGift": "Create a new gift",
+    "newGiftText": "Start a new keepsake for someone special.",
+    "emptyTitle": "No gifts yet",
+    "emptyText": "Your first gift will appear here. Create one when you're ready.",
+    "status": {
+      "draft": "Draft",
+      "published": "Shared",
+      "archived": "Archived"
+    },
+    "open": "Open",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this draft? This can't be undone.",
+    "deleteError": "We couldn't delete this gift. Please try again.",
+    "loadError": "We couldn't load your gifts. Please try again.",
+    "loading": "Loading your gifts...",
+    "untitled": "Untitled gift",
+    "for": "For",
+    "from": "From",
+    "publish": "Publish",
+    "unpublish": "Unpublish",
+    "copyLink": "Copy link",
+    "copied": "Copied!",
+    "publishSuccess": "Gift published. Anyone with the link can view it.",
+    "publishError": "We couldn't publish this gift. Please try again.",
+    "unpublishSuccess": "Gift unpublished. The link will no longer work.",
+    "unpublishError": "We couldn't unpublish this gift. Please try again.",
+    "copySuccess": "Link copied.",
+    "copyError": "We couldn't copy the link. Please copy it manually."
+  },
+  "creator": {
+    "title": "Create a gift",
+    "subtitle": "Bring your memories together in one place.",
+    "recipientLabel": "Who is this gift for?",
+    "recipientPlaceholder": "Their name",
+    "messageLabel": "Your message",
+    "messagePlaceholder": "Write something from the heart...",
+    "saveDraft": "Save draft",
+    "preview": "Preview",
+    "previewTitle": "A little preview",
+    "previewEmpty": "Your message will appear here as you write.",
+    "senderLabel": "From",
+    "senderPlaceholder": "Your name",
+    "saving": "Saving...",
+    "saveSuccess": "Draft saved. You can find it in My gifts.",
+    "saveError": "We couldn't save this draft. Please try again.",
+    "signInRequired": "Please sign in to save your draft.",
+    "validationRequired": "Please fill in who this gift is for, your name, and your message.",
+    "loadError": "We couldn't load this gift. Please try again."
+  },
+  "common": {
+    "loading": "Loading...",
+    "backHome": "Back to home"
+  },
+  "share": {
+    "label": "A shared gift",
+    "title": "A gift for you",
+    "notFoundTitle": "This gift isn't available",
+    "notFoundText": "This link may be wrong, or the gift is no longer shared.",
+    "openGift": "Open the gift",
+    "subtitle": "Someone made this for you. Tap the envelope to open it."
   }
 }

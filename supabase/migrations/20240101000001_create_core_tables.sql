@@ -5,8 +5,8 @@
 --          for users, gifts, media, and platform settings.
 -- -------------------------------------------------------
 
--- 1. Enable UUID extension
-CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+-- 1. UUID generation
+-- Uses gen_random_uuid() which is built into PostgreSQL (no extension required).
 
 -- -------------------------------------------------------
 -- 2. profiles table
@@ -37,7 +37,7 @@ CREATE INDEX IF NOT EXISTS idx_profiles_storage ON profiles(storage_usage_bytes)
 -- Stores gift metadata. Each gift belongs to one creator (owner).
 -- -------------------------------------------------------
 CREATE TABLE IF NOT EXISTS gifts (
-  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   owner_id UUID REFERENCES profiles(id) ON DELETE CASCADE NOT NULL,
   slug VARCHAR(255) UNIQUE NOT NULL,
   category VARCHAR(50) NOT NULL DEFAULT 'custom' CHECK (category IN (
@@ -79,7 +79,7 @@ CREATE INDEX IF NOT EXISTS idx_gifts_recipient ON gifts(recipient_name);
 -- Organizes gift content into sections (timeline, messages, etc.)
 -- -------------------------------------------------------
 CREATE TABLE IF NOT EXISTS gift_sections (
-  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   gift_id UUID REFERENCES gifts(id) ON DELETE CASCADE NOT NULL,
   section_name VARCHAR(100) NOT NULL DEFAULT 'default',
   section_order INTEGER DEFAULT 0,
@@ -97,7 +97,7 @@ CREATE INDEX IF NOT EXISTS idx_gift_sections_order ON gift_sections(section_orde
 -- Stores photo/media references for each gift
 -- -------------------------------------------------------
 CREATE TABLE IF NOT EXISTS gift_photos (
-  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   gift_id UUID REFERENCES gifts(id) ON DELETE CASCADE NOT NULL,
   storage_path TEXT NOT NULL, -- Path in Supabase Storage (e.g., 'gifts/owner-id/gift-id/photo1.jpg')
   file_name TEXT NOT NULL,
@@ -123,7 +123,7 @@ CREATE INDEX IF NOT EXISTS idx_gift_photos_order ON gift_photos(gift_id, upload_
 -- Stores video references for each gift
 -- -------------------------------------------------------
 CREATE TABLE IF NOT EXISTS gift_videos (
-  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   gift_id UUID REFERENCES gifts(id) ON DELETE CASCADE NOT NULL,
   storage_path TEXT NOT NULL, -- Path in Supabase Storage
   file_name TEXT NOT NULL,
@@ -145,10 +145,10 @@ CREATE INDEX IF NOT EXISTS idx_gift_videos_order ON gift_videos(gift_id, upload_
 -- Stores letters/messages within a gift
 -- -------------------------------------------------------
 CREATE TABLE IF NOT EXISTS gift_messages (
-  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   gift_id UUID REFERENCES gifts(id) ON DELETE CASCADE NOT NULL,
-  recipient_name VARCHAR(255) NOT NULL DEFAULT,
-  sender_name VARCHAR(255) NOT NULL DEFAULT,
+  recipient_name VARCHAR(255) NOT NULL DEFAULT '',
+  sender_name VARCHAR(255) NOT NULL DEFAULT '',
   title VARCHAR(255) NOT NULL DEFAULT 'Letter',
   content TEXT NOT NULL,
   font_family VARCHAR(100) DEFAULT 'serif',
@@ -167,7 +167,7 @@ CREATE INDEX IF NOT EXISTS idx_gift_messages_gift ON gift_messages(gift_id);
 -- Stores music/audio references for each gift
 -- -------------------------------------------------------
 CREATE TABLE IF NOT EXISTS gift_music (
-  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   gift_id UUID REFERENCES gifts(id) ON DELETE CASCADE NOT NULL,
   storage_path TEXT NOT NULL, -- Path in Supabase Storage
   file_name TEXT NOT NULL,
@@ -189,7 +189,7 @@ CREATE INDEX IF NOT EXISTS idx_gift_music_gift ON gift_music(gift_id);
 -- Stores memory timeline entries for a gift
 -- -------------------------------------------------------
 CREATE TABLE IF NOT EXISTS gift_timeline (
-  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   gift_id UUID REFERENCES gifts(id) ON DELETE CASCADE NOT NULL,
   date TIMESTAMP WITH TIME ZONE,
   description TEXT,
@@ -209,7 +209,7 @@ CREATE INDEX IF NOT EXISTS idx_gift_timeline_date ON gift_timeline(gift_id, date
 -- Stores language configuration per gift (overrides profile default)
 -- -------------------------------------------------------
 CREATE TABLE IF NOT EXISTS gift_languages (
-  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   gift_id UUID REFERENCES gifts(id) ON DELETE CASCADE NOT NULL,
   language VARCHAR(10) NOT NULL CHECK (language IN ('en', 'km', 'zh', 'fr')),
   is_active BOOLEAN DEFAULT TRUE,
@@ -227,7 +227,7 @@ CREATE INDEX IF NOT EXISTS idx_gift_languages_active ON gift_languages(gift_id, 
 -- Secure, gift-specific, revocable upload tokens for guest uploads
 -- -------------------------------------------------------
 CREATE TABLE IF NOT EXISTS gift_upload_tokens (
-  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   gift_id UUID REFERENCES gifts(id) ON DELETE CASCADE NOT NULL,
   token UUID NOT NULL UNIQUE,
   role VARCHAR(50) DEFAULT 'guest' CHECK (role IN ('guest', 'uploader')),
@@ -258,7 +258,7 @@ CREATE INDEX IF NOT EXISTS idx_gift_upload_tokens_revoked ON gift_upload_tokens(
 -- Creator approval/rejection of guest uploads
 -- -------------------------------------------------------
 CREATE TABLE IF NOT EXISTS gift_approvals (
-  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   gift_id UUID REFERENCES gifts(id) ON DELETE CASCADE NOT NULL,
   upload_id UUID NOT NULL, -- Reference to the uploaded file/token
   -- The upload that is being approved/rejected
@@ -283,7 +283,7 @@ CREATE INDEX IF NOT EXISTS idx_gift_approvals_creator ON gift_approvals(approved
 -- Tracks gift views for analytics and rate limiting
 -- -------------------------------------------------------
 CREATE TABLE IF NOT EXISTS gift_views (
-  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   gift_id UUID REFERENCES gifts(id) ON DELETE CASCADE NOT NULL,
   viewer_ip INET, -- IP address of the viewer (for rate limiting)
   viewer_uuid UUID, -- If viewer is logged in, their profile UUID
@@ -304,7 +304,7 @@ CREATE INDEX IF NOT EXISTS idx_gift_views_viewed ON gift_views(viewed_at DESC);
 -- Stores guestbook messages from recipients/guests
 -- -------------------------------------------------------
 CREATE TABLE IF NOT EXISTS gift_guestbook (
-  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   gift_id UUID REFERENCES gifts(id) ON DELETE CASCADE NOT NULL,
   sender_name VARCHAR(255) NOT NULL,
   sender_email VARCHAR(255),
@@ -353,7 +353,7 @@ CREATE INDEX IF NOT EXISTS idx_platform_settings_key ON platform_settings(key);
 -- Records administrative actions for security and compliance
 -- -------------------------------------------------------
 CREATE TABLE IF NOT EXISTS audit_logs (
-  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   user_id UUID REFERENCES profiles(id), -- The user who performed the action (NULL for system actions)
   action VARCHAR(100) NOT NULL, -- The action that was performed
   target_type VARCHAR(50), -- Type of target (gift, user, profile, etc.)
@@ -373,10 +373,29 @@ CREATE INDEX IF NOT EXISTS idx_audit_logs_target ON audit_logs(target_type, targ
 CREATE INDEX IF NOT EXISTS idx_audit_logs_created ON audit_logs(created_at DESC);
 
 -- -------------------------------------------------------
+-- 17. Trigger: password_hash is only stored for password-protected gifts
+--    (prevents password_hash from leaking through public SELECT policies)
+-- -------------------------------------------------------
+CREATE OR REPLACE FUNCTION public.sync_password_hash_visibility() RETURNS trigger AS $$
+BEGIN
+  -- password_hash must only be set on password-protected gifts
+  IF NEW.privacy IS DISTINCT FROM 'password' THEN
+    NEW.password_hash := NULL;
+  END IF;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trg_gifts_password_hash_visibility ON gifts;
+CREATE TRIGGER trg_gifts_password_hash_visibility
+BEFORE INSERT OR UPDATE OF privacy, password_hash ON gifts
+FOR EACH ROW EXECUTE FUNCTION public.sync_password_hash_visibility();
+
+-- -------------------------------------------------------
 -- End of Migration
 -- -------------------------------------------------------
 -- Notes:
--- - All UUIDs are generated using uuid_generate_v4()
+-- - All UUIDs are generated using gen_random_uuid()
 -- - All tables have created_at and updated_at timestamps
 -- - RLS (Row Level Security) policies should be added separately
 -- - Foreign keys use ON DELETE CASCADE to maintain referential integrity

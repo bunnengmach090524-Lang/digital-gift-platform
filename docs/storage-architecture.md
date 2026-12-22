@@ -267,7 +267,7 @@ Published → Expired → Grace Period → Archived → Eligible for Deletion
    - Name: `gift-videos`, Public: **No** (private)
    - Name: `gift-audio`, Public: **No** (private)
 5. After creation, enable RLS on each bucket
-6. Create the row-level security policies (see `supabase/storage-policies.sql`)
+6. Apply the storage policies (the SQL in `supabase/storage-policies.sql` creates the private buckets and the storage object policies; note that guest uploads still require server-side token authorization)
 
 ### Setting Up Path Organization
 

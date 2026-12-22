@@ -21,7 +21,7 @@ which corresponds to the `id` in the `profiles` table (via `auth.users(id)` rela
 | Principle | Implementation |
 |---|---|
 | Creators own their gifts | `owner_id = auth.uid()` check in every policy |
-| Public gifts are openly viewable | `privacy = 'public'` check |
+| Public, published gifts are openly viewable | `privacy = 'public' AND status = 'published'` check |
 | Private gifts are restricted | No policy allows access unless owner or explicitly permitted |
 | Super admins have broad access | Check `profiles.role = 'super_admin'` |
 | Frontend guards are auxiliary only | Database is the source of truth |
@@ -49,7 +49,7 @@ CREATE POLICY [name]_manage_own ON [table]
 ```sql
 -- Used when resource should be publicly accessible
 CREATE POLICY [name]_view_public ON [table]
-  FOR SELECT USING (privacy = 'public');
+  FOR SELECT USING (privacy = 'public' AND status = 'published');
 ```
 
 #### 4. Super Admin Pattern
@@ -74,35 +74,38 @@ CREATE POLICY [name]_read_public ON [table]
 |---|---|---|---|
 | `profiles` | `profiles_read_own` | Select | Users read their own profile |
 | `profiles` | `profiles_read_super_admin` | Select | Super admins read all profiles |
-| `profiles` | `profiles_update_own` | Update | Users update their own profile |
-| `profiles` | `profiles_update_super_admin` | Update | Super admins update any profile |
+| `profiles` | `profiles_update_own` | Update | Users update their own profile, but only with `role = 'creator'` (no self-promotion) |
+| `profiles` | `profiles_update_super_admin` | Update | Super admins update any profile (role changes allowed) |
 | `gifts` | `gifts_manage_own` | All | Creators manage their own gifts |
-| `gifts` | `gifts_view_public` | Select | Public gifts viewable by all |
+| `gifts` | `gifts_view_public` | Select | Public, published gifts viewable by all |
 | `gifts` | `gifts_view_own` | Select | Creators view their own gifts |
 | `gift_sections` | `gift_sections_manage_own` | All | Creators manage their sections |
+| `gift_sections` | `gift_sections_view_public` | Select | Public, published gift sections viewable |
 | `gift_photos` | `gift_photos_manage_own` | All | Creators manage their photos |
-| `gift_photos` | `gift_photos_view_public` | Select | Public gift photos viewable |
+| `gift_photos` | `gift_photos_view_public` | Select | Public, published gift photos viewable |
 | `gift_videos` | `gift_videos_manage_own` | All | Creators manage their videos |
-| `gift_videos` | `gift_videos_view_public` | Select | Public gift videos viewable |
+| `gift_videos` | `gift_videos_view_public` | Select | Public, published gift videos viewable |
 | `gift_messages` | `gift_messages_manage_own` | All | Creators manage their messages |
+| `gift_messages` | `gift_messages_view_public` | Select | Public, published gift messages viewable |
 | `gift_music` | `gift_music_manage_own` | All | Creators manage their music |
-| `gift_music` | `gift_music_view_public` | Select | Public gift music viewable |
+| `gift_music` | `gift_music_view_public` | Select | Public, published gift music viewable |
 | `gift_timeline` | `gift_timeline_manage_own` | All | Creators manage their timeline |
-| `gift_timeline` | `gift_timeline_view_public` | Select | Public timeline viewable |
+| `gift_timeline` | `gift_timeline_view_public` | Select | Public, published timeline viewable |
 | `gift_languages` | `gift_languages_manage_own` | All | Creators manage language config |
+| `gift_languages` | `gift_languages_view_public` | Select | Public, published gift languages viewable |
 | `gift_upload_tokens` | `gift_upload_tokens_manage_own` | All | Creators manage their tokens |
-| `gift_upload_tokens` | `gift_upload_tokens_check` | Select | Check token validity (not revoked/expired) |
+| | | | Token validation is done server-side via `public.is_valid_upload_token()` / `public.consume_upload_token()` (no RLS policy exposes token rows) |
 | `gift_approvals` | `gift_approvals_manage_own` | All | Creators manage approvals |
-| `gift_approvals` | `gift_approvals_view` | Select | Guests can view approval status |
-| `gift_views` | `gift_views_record` | Insert | Record view analytics |
+| `gift_approvals` | `gift_approvals_view` | Select | Approval status visible only for public, published gifts or the owner's own gifts |
+| `gift_views` | `gift_views_record` | Insert | Record view analytics only for published gifts; `viewer_uuid` must be null or the current user |
 | `gift_views` | `gift_views_view_own` | Select | Creators view analytics for their gifts |
-| `gift_guestbook` | `gift_guestbook_insert` | Insert | Guests can submit messages |
+| `gift_guestbook` | `gift_guestbook_insert` | Insert | Messages may only be inserted for public, published gifts |
 | `gift_guestbook` | `gift_guestbook_view_public` | Select | Public approved messages viewable |
 | `gift_guestbook` | `gift_guestbook_manage_own` | All | Creators manage their guestbook |
 | `platform_settings` | `platform_settings_manage_super_admin` | All | Super admins manage settings |
 | `platform_settings` | `platform_settings_read_public` | Select | Public can read site_name |
 | `audit_logs` | `audit_logs_view_super_admin` | Select | Super admins view audit logs |
-| `audit_logs` | `audit_logs_insert_system` | Insert | System inserts audit logs |
+| `audit_logs` | `audit_logs_insert_system` | Insert | Audit rows may only reference an existing user (or none) |
 
 ### Critical Security Prohibitions
 
@@ -205,7 +208,7 @@ Password-protected gifts must NOT be accessible through a public bucket.
 | Variable | Purpose | Should Frontend Have? |
 |---|---|---|
 | `VITE_SUPABASE_URL` | Project URL for client initialization | ✅ Yes (public key) |
-| `VITE_SUPABASE_PUBLISHABLE_KEY` / `VITE_SUPABASE_ANON_KEY` | Auth and RLS-enabled client | ✅ Yes (safe, limited powers) |
+| `VITE_SUPABASE_ANON_KEY` | Auth and RLS-enabled client | ✅ Yes (safe, limited powers) |
 | `SUPABASE_SERVICE_ROLE_KEY` | Admin operations, bypasses RLS | ❌ NO — Never in frontend |
 | `SUPABASE_JWT_SECRET` | JWT verification (backend only) | ❌ NO — Backend only |
 

@@ -1,42 +1,150 @@
 {
-  "navigation": {
+  "brand": {
+    "name": "Every Memory",
+    "tagline": "Chaque souvenir a son chez-soi"
+  },
+  "nav": {
     "home": "Accueil",
-    "creator": "Créer un cadeau",
+    "dashboard": "Mes cadeaux",
     "login": "Se connecter",
     "logout": "Se déconnecter",
-    "dashboard": "Tableau de bord"
-  },
-  "buttons": {
     "createGift": "Créer un cadeau",
-    "publish": "Publier",
-    "save": "Enregistrer",
-    "cancel": "Annuler",
-    "delete": "Supprimer",
-    "submit": "Soumettre",
-    "continue": "Continuer"
+    "language": "Langue",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "mainNav": "Navigation principale"
   },
-  "forms": {
-    "title": "Titre",
-    "description": "Description",
-    "recipient": "Nom du destinataire",
-    "sender": "Nom de l'expéditeur"
+  "home": {
+    "hero": {
+      "eyebrow": "Un cadeau numérique personnel",
+      "title": "Chaque souvenir a son chez-soi.",
+      "description": "Rassemblez des lettres, des photos, de la musique et des moments précieux dans un cadeau fait pour une seule personne.",
+      "cta": "Créer un cadeau",
+      "secondary": "Découvrir comment ça marche",
+      "note": "Privé, personnel et créé avec soin."
+    },
+    "envelope": {
+      "label": "Une enveloppe cadeau en exemple",
+      "open": "Ouvrir la lettre",
+      "close": "Fermer la lettre",
+      "to": "Pour",
+      "toName": "Quelqu'un de précieux",
+      "from": "De",
+      "fromName": "Moi",
+      "message": "Certains moments méritent plus qu'un simple message. J'ai créé ce petit endroit pour garder les souvenirs qui me font toujours sourire.",
+      "photo1Alt": "Photo d'exemple d'un moment partagé",
+      "photo2Alt": "Photo d'exemple d'un souvenir"
+    },
+    "how": {
+      "label": "Comment ça marche",
+      "title": "Un cadeau qui vous ressemble",
+      "step1Title": "Choisissez un moment",
+      "step1Text": "Choisissez l'occasion et la personne que vous voulez surprendre.",
+      "step2Title": "Ajoutez vos souvenirs",
+      "step2Text": "Écrivez une lettre, ajoutez des photos, de la musique et les moments qui comptent.",
+      "step3Title": "Partagez ce chez-soi",
+      "step3Text": "Envoyez un lien privé qu'ils pourront ouvrir quand ils en auront besoin."
+    },
+    "occasions": {
+      "label": "Occasions",
+      "title": "Pour les moments qui méritent d'être gardés",
+      "birthday": "Anniversaire",
+      "birthdayText": "Un petit écrin pour des vœux, des photos et l'histoire d'une année de plus.",
+      "anniversary": "Anniversaire de rencontre",
+      "anniversaryText": "Rassemblez les souvenirs qui ont fait de votre histoire la vôtre.",
+      "gratitude": "Merci",
+      "gratitudeText": "Dites ce que les mots seuls ne suffisent pas à dire, avec des souvenirs à revisiter.",
+      "justBecause": "Juste comme ça",
+      "justBecauseText": "Pas besoin d'une grande date. Une petite surprise peut tout changer."
+    }
+  },
+  "footer": {
+    "tagline": "Chaque souvenir a son chez-soi",
+    "note": "Créé pour des cadeaux personnels et sincères.",
+    "links": "Explorer",
+    "language": "Langue",
+    "copyright": "© {year} Every Memory"
   },
   "auth": {
+    "title": "Bon retour",
+    "subtitle": "Connectez-vous pour créer et garder vos cadeaux.",
+    "google": "Continuer avec Google",
+    "phone": "Continuer avec le téléphone",
+    "phoneLabel": "Numéro de téléphone",
+    "phonePlaceholder": "+33 6 12 34 56 78",
+    "otpHint": "Nous enverrons un code à usage unique sur votre téléphone.",
+    "sendCode": "Envoyer le code",
+    "sending": "Envoi...",
     "signIn": "Se connecter",
-    "signUp": "S'inscrire",
-    "googleSignIn": "Se connecter avec Google",
-    "phoneSignIn": "Se connecter avec téléphone",
-    "otpDescription": "Entrez le OTP envoyé sur votre téléphone",
-    "phoneNumber": "Numéro de téléphone",
-    "sendOTP": "Envoyer l'OTP",
-    "verify": "Vérifier"
+    "signingIn": "Connexion...",
+    "divider": "ou",
+    "note": "Vos cadeaux restent privés.",
+    "error": "Impossible de vous connecter. Veuillez réessayer.",
+    "phoneRequired": "Veuillez saisir votre numéro de téléphone."
   },
   "dashboard": {
-    "title": "Tableau de bord",
-    "yourGifts": "Mes cadeaux",
+    "title": "Mes cadeaux",
+    "subtitle": "Les souvenirs auxquels vous avez offert un chez-soi.",
     "newGift": "Créer un nouveau cadeau",
-    "noGifts": "Aucun cadeau pour l'instant. Créez votre premier cadeau !",
-    "giftCategory": "Catégorie de cadeau",
-    "giftStatus": "Statut du cadeau"
+    "newGiftText": "Commencez un nouveau souvenir pour quelqu'un de précieux.",
+    "emptyTitle": "Aucun cadeau pour l'instant",
+    "emptyText": "Votre premier cadeau apparaîtra ici. Créez-en un quand vous serez prêt.",
+    "status": {
+      "draft": "Brouillon",
+      "published": "Partagé",
+      "archived": "Archivé"
+    },
+    "open": "Ouvrir",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "deleteConfirm": "Supprimer ce brouillon ? Cette action est irréversible.",
+    "deleteError": "Nous n'avons pas pu supprimer ce cadeau. Veuillez réessayer.",
+    "loadError": "Nous n'avons pas pu charger vos cadeaux. Veuillez réessayer.",
+    "loading": "Chargement de vos cadeaux...",
+    "untitled": "Cadeau sans titre",
+    "for": "Pour",
+    "from": "De",
+    "publish": "Publier",
+    "unpublish": "Dépublier",
+    "copyLink": "Copier le lien",
+    "copied": "Copié !",
+    "publishSuccess": "Cadeau publié. Toute personne avec le lien peut le voir.",
+    "publishError": "Impossible de publier ce cadeau. Veuillez réessayer.",
+    "unpublishSuccess": "Cadeau dépublié. Le lien ne fonctionnera plus.",
+    "unpublishError": "Impossible de dépublier ce cadeau. Veuillez réessayer.",
+    "copySuccess": "Lien copié.",
+    "copyError": "Impossible de copier le lien. Veuillez le copier manuellement."
+  },
+  "creator": {
+    "title": "Créer un cadeau",
+    "subtitle": "Rassemblez vos souvenirs en un seul endroit.",
+    "recipientLabel": "À qui est destiné ce cadeau ?",
+    "recipientPlaceholder": "Son nom",
+    "messageLabel": "Votre message",
+    "messagePlaceholder": "Écrivez quelque chose qui vient du cœur...",
+    "saveDraft": "Enregistrer le brouillon",
+    "preview": "Aperçu",
+    "previewTitle": "Un petit aperçu",
+    "previewEmpty": "Votre message apparaîtra ici au fil de votre écriture.",
+    "senderLabel": "De",
+    "senderPlaceholder": "Votre nom",
+    "saving": "Enregistrement...",
+    "saveSuccess": "Brouillon enregistré. Vous le trouverez dans Mes cadeaux.",
+    "saveError": "Nous n'avons pas pu enregistrer ce brouillon. Veuillez réessayer.",
+    "signInRequired": "Veuillez vous connecter pour enregistrer votre brouillon.",
+    "validationRequired": "Veuillez indiquer le destinataire, votre nom et votre message.",
+    "loadError": "Nous n'avons pas pu charger ce cadeau. Veuillez réessayer."
+  },
+  "common": {
+    "loading": "Chargement...",
+    "backHome": "Retour à l'accueil"
+  },
+  "share": {
+    "label": "Un cadeau partagé",
+    "title": "Un cadeau pour vous",
+    "notFoundTitle": "Ce cadeau n'est pas disponible",
+    "notFoundText": "Ce lien est peut-être incorrect, ou le cadeau n'est plus partagé.",
+    "openGift": "Ouvrir le cadeau",
+    "subtitle": "Quelqu'un a préparé ce cadeau pour vous. Touchez l'enveloppe pour l'ouvrir."
   }
 }

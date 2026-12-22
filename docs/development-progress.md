@@ -90,7 +90,7 @@
 ### What Still Requires Manual Supabase Configuration:
 - [ ] Create Supabase account at https://supabase.com
 - [ ] Create new Supabase project
-- [ ] Set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in .env file
+- [ ] Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env file
 - [ ] Enable RLS on all tables via Supabase Dashboard SQL Editor
 - [ ] Create storage buckets (gift-photos, gift-videos, gift-audio) as private
 - [ ] Apply RLS policies from migration 002 in SQL Editor
