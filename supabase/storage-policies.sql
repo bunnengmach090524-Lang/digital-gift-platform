@@ -1,0 +1,123 @@
+-- -------------------------------------------------------
+-- Supabase Storage Bucket Policies
+-- Purpose: Define intentional public/private access for gift media
+-- -------------------------------------------------------
+
+-- The following SQL commands should be executed in the Supabase Dashboard
+-- > SQL Editor after creating the storage buckets.
+--
+-- Bucket names:
+--   - gift-photos  (for gift cover images and photo uploads)
+--   - gift-videos  (for gift video uploads)
+--   - gift-audio   (for gift music/audio uploads)
+--
+-- Important: Buckets should be created via the Supabase Dashboard first
+-- with the following initial settings:
+--   - gift-photos: Private (disable public access)
+--   - gift-videos: Private
+--   - gift-audio: Private
+--
+-- After creating buckets, run the ALTER ENABLE ROW LEVEL SECURITY commands
+-- and create the policies below.
+
+-- -------------------------------------------------------
+-- 1. gift-photos bucket policies
+-- -------------------------------------------------------
+
+-- Enable RLS on storage objects for gift-photos
+-- (Note: Storage bucket policies are set via the Supabase Dashboard or
+--  through the storage API, not directly through SQL on the objects table.
+--  The policies below are conceptual - actual implementation uses
+--  the Supabase Dashboard or edge functions.)
+
+-- Policy: Creators can upload photos to their own gift's bucket path
+-- This is typically enforced by the application code checking gift_id
+-- and owner_id before calling supabase.storage.from('gift-photos').upload()
+
+-- Policy: Public can view photos of public gifts
+-- This is enforced at the storage level by making the bucket 'public'
+-- but only for authorized paths. In practice, this is better handled
+-- by the application serving signed URLs for private gifts.
+
+-- Policy: Creators can delete their own photos from their gift's folder
+-- Enforced by the application checking the storage_path prefix matches
+-- the gift_id and owner_id.
+
+-- -------------------------------------------------------
+-- 2. gift-videos bucket policies
+-- -------------------------------------------------------
+
+-- Similar to gift-photos, video access control:
+-- - Upload: Only the gift creator via application flow
+-- - View: Public for public gifts, signed URLs for private gifts
+-- - Delete: Only the creator
+
+-- -------------------------------------------------------
+-- 3. gift-audio bucket policies
+-- -------------------------------------------------------
+
+-- Similar to gift-photos/audio:
+-- - Upload: Only the gift creator via application flow
+-- - View: Music player handles on/off and volume
+-- - Delete: Only the creator
+
+-- -------------------------------------------------------
+-- Cross-user access prevention guidelines:
+-- -------------------------------------------------------
+-- 1. NEVER make gift buckets "public" if they contain private/password-protected content
+-- 2. Use unique file names organized by user and gift:
+--    - Path format: "gifts/{owner_id}/{gift-id}/{filename}.{ext}"
+--    - This prevents users from guessing other users' file paths
+-- 3. Use Supabase Storage path policies to restrict access:
+--    - Private buckets require signed URLs for access
+--    - Public buckets can serve assets but only for intentional public gifts
+-- 4. Validate file types and sizes in the frontend AND via Edge Functions
+-- 5. Never trust client-provided paths or owner IDs
+-- 6. Use the gift_upload_tokens table for controlled guest uploads
+--    (limited, revocable, time-limited permissions)
+--
+-- -------------------------------------------------------
+-- Example: How authorized media access works for public gifts
+-- -------------------------------------------------------
+-- Scenario: A creator publishes a gift as "public"
+--   1. The gift record in DB has privacy = 'public'
+--   2. The creator shares the unique URL: https://yourdomain.com/g/unique-slug
+--   3. The frontend fetches gift data from Supabase (RLS allows public view)
+--   4. Media files are accessed via:
+--      a) Signed URLs (supabase.storage.from('gift-photos').createSignedUrl(...))
+--      b) Or if bucket is made public, direct URLs - but this is NOT recommended
+--         for password-protected gifts even if "published"
+--   5. The recipient accesses the gift through the public flow
+--      - No authentication required for truly public gifts
+--      - Password verification for password-protected gifts (server-side flow)
+--
+-- Scenario: A creator sets a gift as "password-protected"
+--   1. The gift record has privacy = 'password'
+--   2. The password is verified server-side (via Edge Function or your backend)
+--   3. Upon successful verification, a signed URL is generated
+--   4. The signed URL grants temporary access (e.g., 24 hours)
+--   5. The URL is stored in the gift_views table for audit/logging
+--   6. After expiration, the recipient must re-enter the password
+--
+-- -------------------------------------------------------
+-- Recommended Storage Path Structure
+-- -------------------------------------------------------
+-- gifts/
+--   {owner_id}/          -- User's folder (optional, for isolation)
+--     {gift-id}/        -- Gift-specific folder
+--       cover.jpg        -- Cover image
+--       photos/
+--         photo1.jpg
+--         photo2.jpg
+--       videos/
+--         video1.mp4
+--       audio/
+--         song.mp3
+--       messages/
+--         letter.txt
+--
+-- This structure allows:
+-- - Easy querying via list(prefix="gifts/{gift-id}/")
+-- - Clear ownership via owner_id in the database
+-- - Revocable access by deleting the file or changing the gift status
+-- -------------------------------------------------------
