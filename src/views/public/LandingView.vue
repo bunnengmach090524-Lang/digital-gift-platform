@@ -372,8 +372,9 @@ const occasions = [
 .envelope-stage {
   position: relative;
   width: min(100%, 340px);
-  height: 250px;
+  height: 280px;
   display: block;
+  overflow: hidden;
 }
 
 /* Letter */
@@ -384,7 +385,7 @@ const occasions = [
   bottom: 18px;
   height: 210px;
   z-index: 2;
-  transform: translateY(52px);
+  transform: translateY(58px);
   transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
   pointer-events: none;
 }
@@ -605,7 +606,7 @@ const occasions = [
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  margin-top: 0.85rem;
+  margin-top: 24px;
   padding: 0.55rem 0.9rem;
   font-size: 0.88rem;
   font-weight: 600;
@@ -901,7 +902,7 @@ const occasions = [
   }
   .envelope-stage {
     width: min(100%, 292px);
-    height: 224px;
+    height: 250px;
   }
   .envelope {
     height: 156px;
@@ -925,7 +926,7 @@ const occasions = [
     font-size: 0.78rem;
   }
   .envelope-action {
-    margin-top: 0.55rem;
+    margin-top: 24px;
     padding: 0.48rem 0.8rem;
     font-size: 0.84rem;
   }
@@ -950,7 +951,7 @@ const occasions = [
     margin-top: 0.6rem;
   }
   .envelope-stage {
-    height: 220px;
+    height: 246px;
   }
   .envelope {
     height: 154px;

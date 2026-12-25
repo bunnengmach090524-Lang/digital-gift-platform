@@ -133,7 +133,10 @@
     "saveError": "We couldn't save this draft. Please try again.",
     "signInRequired": "Please sign in to save your draft.",
     "validationRequired": "Please fill in who this gift is for, your name, and your message.",
-    "loadError": "We couldn't load this gift. Please try again."
+    "loadError": "We couldn't load this gift. Please try again.",
+    "unsavedChanges": "អ្នកមានកាន់បានរក្សាពិចារបាន។ បិទទៅយ៉ាងណ៌?",
+    "words": "សហចំណញ",
+    "characters": "ចរៀស"
   },
   "common": {
     "loading": "កំពុងផ្ទុក...",
@@ -146,5 +149,16 @@
     "notFoundText": "តំណនេះអាចខុស ឬអំណោយនេះមិនត្រូវបានចែករំលែកទៀតទេ។",
     "openGift": "បើកអំណោយ",
     "subtitle": "មាននរណាម្នាក់បានធ្វើអំណោយនេះសម្រាប់អ្នក។ ចុចលើស្រោមសំបុត្រដើម្បីបើកវា។"
+  },
+  "story": {
+    "eyebrow": "កាដូសម្រាប់អ្នក",
+    "introLine": "មានកាដូពិសេសមួយសម្រាប់អ្នក",
+    "openGift": "បើកកាដូ",
+    "envelopeHint": "ចុចដើម្បីបើក",
+    "continue": "បន្ត",
+    "endingEyebrow": "ពាក្យជូនពរ",
+    "endingWish": "រីករាយថ្ងៃណូអែល! សូមឱ្យអ្នកជួបតែសេចក្ដីសុខ។",
+    "readAgain": "អានម្ដងទៀត",
+    "step": "ជំហាំ {current} រប់ន់ {total}"
   }
 }

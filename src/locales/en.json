@@ -146,5 +146,16 @@
     "notFoundText": "This link may be wrong, or the gift is no longer shared.",
     "openGift": "Open the gift",
     "subtitle": "Someone made this for you. Tap the envelope to open it."
+  },
+  "story": {
+    "eyebrow": "A gift for you",
+    "introLine": "Someone made something special for you",
+    "openGift": "Open gift",
+    "envelopeHint": "Tap to open",
+    "continue": "Continue",
+    "endingEyebrow": "A wish for you",
+    "endingWish": "Merry Christmas! Wishing you so much happiness.",
+    "readAgain": "Read again",
+    "step": "Step {current} of {total}"
   }
 }

@@ -146,5 +146,16 @@
     "notFoundText": "链接可能有误，或此礼物已不再分享。",
     "openGift": "打开礼物",
     "subtitle": "有人为你准备了这份礼物。点击信封打开它。"
+  },
+  "story": {
+    "eyebrow": "一份给你的礼物",
+    "introLine": "有人为你准备了一份特别的礼物",
+    "openGift": "打开礼物",
+    "envelopeHint": "点击打开",
+    "continue": "继续",
+    "endingEyebrow": "一份祝福",
+    "endingWish": "圣诞快乐！愿你收获满满幸福。",
+    "readAgain": "再看一遍",
+    "step": "第 {current} / {total} 步"
   }
 }

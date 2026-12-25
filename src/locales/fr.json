@@ -146,5 +146,16 @@
     "notFoundText": "Ce lien est peut-être incorrect, ou le cadeau n'est plus partagé.",
     "openGift": "Ouvrir le cadeau",
     "subtitle": "Quelqu'un a préparé ce cadeau pour vous. Touchez l'enveloppe pour l'ouvrir."
+  },
+  "story": {
+    "eyebrow": "Un cadeau pour vous",
+    "introLine": "Quelqu'un a préparé quelque chose de spécial pour vous",
+    "openGift": "Ouvrir le cadeau",
+    "envelopeHint": "Touchez pour ouvrir",
+    "continue": "Continuer",
+    "endingEyebrow": "Un vœu pour vous",
+    "endingWish": "Joyeux Noël ! Je vous souhaite beaucoup de bonheur.",
+    "readAgain": "Relire",
+    "step": "Étape {current} sur {total}"
   }
 }
