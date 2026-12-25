@@ -133,7 +133,10 @@
     "saveError": "无法保存草稿，请重试。",
     "signInRequired": "请先登录后再保存草稿。",
     "validationRequired": "请填写收礼人、你的名字和留言。",
-    "loadError": "无法加载此礼物，请重试。"
+    "loadError": "无法加载此礼物，请重试。",
+    "unsavedChanges": "您有未保存的更改。仍然要离开吗？",
+    "words": "单词",
+    "characters": "字符"
   },
   "common": {
     "loading": "加载中...",

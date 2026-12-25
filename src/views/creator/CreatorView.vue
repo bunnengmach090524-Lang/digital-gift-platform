@@ -1,5 +1,5 @@
 ﻿<script setup>
-import { ref, computed, onMounted, watch } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { supabase } from '@/lib/supabase'
@@ -13,6 +13,7 @@ const userStore = useUserStore()
 const recipientName = ref('')
 const senderName = ref('')
 const message = ref('')
+const messageTextarea = ref(null)
 
 const saving = ref(false)
 const loadingGift = ref(false)
@@ -21,6 +22,80 @@ const successMsg = ref('')
 
 const giftId = ref(null)
 const messageId = ref(null)
+
+// --- Letter stats (Intl.Segmenter, Khmer-safe) ---
+let wordSegmenter = null
+let graphemeSegmenter = null
+
+function getWordSegmenter() {
+  if (!wordSegmenter && typeof Intl !== 'undefined' && Intl.Segmenter) {
+    wordSegmenter = new Intl.Segmenter('en', { granularity: 'word' })
+  }
+  return wordSegmenter
+}
+
+function getGraphemeSegmenter() {
+  if (!graphemeSegmenter && typeof Intl !== 'undefined' && Intl.Segmenter) {
+    graphemeSegmenter = new Intl.Segmenter('en', { granularity: 'grapheme' })
+  }
+  return graphemeSegmenter
+}
+
+function countMessageStats(text) {
+  const fallback = () => {
+    const trimmed = text.trim()
+    const words = trimmed ? trimmed.split(/\s+/).length : 0
+    return { words, chars: Array.from(text).length }
+  }
+  if (typeof Intl === 'undefined' || !Intl.Segmenter) return fallback()
+  const wordSeg = getWordSegmenter()
+  const graphemeSeg = getGraphemeSegmenter()
+  if (!wordSeg || !graphemeSeg) return fallback()
+  let words = 0
+  for (const s of wordSeg.segment(text)) {
+    if (!/\s/.test(s.segment)) words++
+  }
+  let chars = 0
+  for (const s of graphemeSeg.segment(text)) chars++
+  return { words, chars }
+}
+
+const messageStats = computed(() => countMessageStats(message.value))
+
+// --- Unsaved-changes tracking ---
+const baseline = ref(null)
+
+function setBaseline() {
+  baseline.value = {
+    recipient: recipientName.value,
+    sender: senderName.value,
+    message: message.value,
+  }
+}
+
+const hasUnsavedChanges = computed(() => {
+  if (!baseline.value) return false
+  return (
+    recipientName.value !== baseline.value.recipient ||
+    senderName.value !== baseline.value.sender ||
+    message.value !== baseline.value.message
+  )
+})
+
+watch(hasUnsavedChanges, (dirty) => {
+  if (dirty) {
+    successMsg.value = ''
+    errorMsg.value = ''
+  }
+})
+
+// Auto-grow the message textarea with its content.
+function autoResizeMessage() {
+  const el = messageTextarea.value
+  if (!el) return
+  el.style.height = 'auto'
+  el.style.height = el.scrollHeight + 'px'
+}
 
 const isEditing = computed(() => !!route.params.id)
 
@@ -98,6 +173,7 @@ async function loadGift(id) {
       if (!recipientName.value) recipientName.value = messages[0].recipient_name || ''
       if (!senderName.value) senderName.value = messages[0].sender_name || ''
     }
+    setBaseline()
   } finally {
     loadingGift.value = false
   }
@@ -164,6 +240,7 @@ async function saveDraft() {
         messageId.value = insertedMsg.id
       }
 
+      setBaseline()
       successMsg.value = t('creator.saveSuccess')
       return
     }
@@ -213,6 +290,7 @@ async function saveDraft() {
 
     giftId.value = newGift.id
     messageId.value = newMessage.id
+    setBaseline()
     successMsg.value = t('creator.saveSuccess')
 
     // Move to the edit URL so further saves update the same draft.
@@ -225,10 +303,25 @@ async function saveDraft() {
   }
 }
 
+function beforeUnloadHandler(e) {
+  if (hasUnsavedChanges.value) {
+    e.preventDefault()
+    e.returnValue = t('creator.unsavedChanges')
+  }
+}
+
 onMounted(() => {
+  window.addEventListener('beforeunload', beforeUnloadHandler)
   if (route.params.id) {
     loadGift(route.params.id)
+  } else {
+    setBaseline()
   }
+  autoResizeMessage()
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('beforeunload', beforeUnloadHandler)
 })
 
 watch(
@@ -244,9 +337,12 @@ watch(
       senderName.value = ''
       message.value = ''
       clearNotices()
+      setBaseline()
     }
   },
 )
+
+watch(() => message.value, autoResizeMessage)
 </script>
 
 <template>
@@ -298,12 +394,15 @@ watch(
             <label class="field-label" for="message">{{ t('creator.messageLabel') }}</label>
             <textarea
               id="message"
+              ref="messageTextarea"
               v-model="message"
               class="input-field textarea"
-              rows="7"
               :placeholder="t('creator.messagePlaceholder')"
               :disabled="loadingGift"
             ></textarea>
+            <p class="char-count">
+              {{ t('creator.words') }}: {{ messageStats.words }} · {{ t('creator.characters') }}: {{ messageStats.chars }}
+            </p>
           </div>
 
           <p v-if="errorMsg" class="status-message status-error" role="alert">
@@ -392,8 +491,13 @@ watch(
 }
 .textarea {
   min-height: 180px;
-  resize: vertical;
+  resize: none;
   line-height: 1.75;
+}
+.char-count {
+  margin: 0.5rem 0 0;
+  font-size: 0.82rem;
+  color: var(--color-ink-muted);
 }
 .form-actions {
   margin-top: 1.25rem;

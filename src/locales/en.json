@@ -133,7 +133,10 @@
     "saveError": "We couldn't save this draft. Please try again.",
     "signInRequired": "Please sign in to save your draft.",
     "validationRequired": "Please fill in who this gift is for, your name, and your message.",
-    "loadError": "We couldn't load this gift. Please try again."
+    "loadError": "We couldn't load this gift. Please try again.",
+    "unsavedChanges": "You have unsaved changes. Leave anyway?",
+    "words": "Words",
+    "characters": "Characters"
   },
   "common": {
     "loading": "Loading...",
