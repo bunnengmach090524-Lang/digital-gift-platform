@@ -82,6 +82,23 @@
     "error": "We couldn't sign you in. Please try again.",
     "phoneRequired": "Please enter your phone number."
   },
+  "resetPassword": {
+    "title": "Set a new password",
+    "subtitle": "Choose a new password for your account.",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm your new password",
+    "passwordHint": "Passwords must be at least 6 characters.",
+    "submit": "Update password",
+    "submitting": "Updating...",
+    "missingPassword": "Please enter a new password.",
+    "tooShort": "Your new password must be at least 6 characters.",
+    "mismatch": "Passwords do not match.",
+    "updateError": "We couldn't update your password. Please try again.",
+    "invalidTitle": "Invalid reset link",
+    "invalidText": "This link is invalid or has expired. Please request a new password reset.",
+    "successTitle": "Password updated",
+    "successText": "Your password has been updated. You can now sign in with your new password."
+  },
   "dashboard": {
     "title": "My gifts",
     "subtitle": "The memories you've made a home for.",

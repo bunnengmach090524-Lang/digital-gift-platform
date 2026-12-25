@@ -1,6 +1,7 @@
 ﻿import { createRouter, createWebHistory } from 'vue-router'
 import LandingView from '@/views/public/LandingView.vue'
 import AuthView from '@/views/auth/AuthView.vue'
+import AuthCallbackView from '@/views/auth/AuthCallbackView.vue'
 import CreatorView from '@/views/creator/CreatorView.vue'
 import DashboardView from '@/views/creator/DashboardView.vue'
 import SharedGiftView from '@/views/public/SharedGiftView.vue'
@@ -17,6 +18,12 @@ const routes = [
     path: '/login',
     name: 'login',
     component: AuthView,
+    meta: { requiresAuth: false }
+  },
+  {
+    path: '/auth/callback',
+    name: 'auth-callback',
+    component: AuthCallbackView,
     meta: { requiresAuth: false }
   },
   {

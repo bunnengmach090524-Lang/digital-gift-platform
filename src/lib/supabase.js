@@ -129,7 +129,7 @@ export async function signUp(email, password) {
  */
 export async function resetPassword(email) {
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `${import.meta.env.VITE_SUPABASE_URL}/auth/callback`,
+    redirectTo: `${window.location.origin}/auth/callback`,
   })
   return { error }
 }
